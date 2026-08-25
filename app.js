@@ -1,39 +1,25 @@
-// const heading = React.createElement(
-//   "h1",
-//   { id: "heading", xyz: "abc" },
-//   "hello world from react",
-// );
+import React from "react";
+import ReactDOM from "react-dom/client";
 
-// console.log(heading); // object return krega
+// React Create.element = Object = HTML Element(render)
+// first we create react element then it will be become an object and then we convert into html with the help of render
 
-// const root = ReactDOM.createRoot(document.getElementById("root"));
+// this is the example of writing core react in js  
 
-// root.render(heading);
+const heading = React.createElement("h1", { id: "heading" }, "Namaste React!");
+console.log(heading);
 
-// this is the way how we write html in react  with out using jsx
 
-// const parent = React.createElement(
-//   "div",
-//   { id: "parent" },
-//   React.createElement(
-//     "div",
-//     { id: "child" },
-//     React.createElement("h1", {}, "Hi i am the H1 Tag"),
-//   ),
-// );
+// root.render will helping us to convert this object into HTML element 
 
-// this is the way how we write nested + sibling element with the help of  array
+// now this is the example of writing react using jsx 
+// JSX => React Create.element => React Element-JS Object => HTML Element(render)
+// it is happening with the help of babel , babel reading the code and compiling into react
 
-const parent = React.createElement("div", { id: "parent" }, [
-  React.createElement("div", { id: "child" }, [
-    React.createElement("h1", {}, "Hi i am an h1 tag"),
-    React.createElement("h2", {}, "Hi i am an h2 tag"),
-  ]),
-  React.createElement("div", { id: "child2" }, [
-    React.createElement("h1", {}, "Hi i am an h1 tag"),
-    React.createElement("h2", {}, "Hi i am an h2 tag"),
-  ]),
-]);
+
+const jsxheading = <h1 id="heading">"this is the react code using jsx</h1>
+
+console.log(jsxheading);
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(parent);
+root.render(jsxheading);
